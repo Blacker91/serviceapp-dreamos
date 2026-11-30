@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5-dreamos23
+- Works with the Dreambox OS package of skyjet18's exteplayer3 too
+  (`exteplayer3` 188 or newer, https://github.com/skyjet18/exteplayer3/releases):
+  the package depends on exteplayer3-dreamos (>= 187-dreamos2) or exteplayer3
+  (>= 188). Before, ServiceApp was removed together with exteplayer3-dreamos
+  and could not be installed next to skyjet18's package without
+  `--force-depends`. No change in the plugin itself.
+
 ## 0.5-dreamos22
 Needs exteplayer3 187 (exteplayer3-dreamos 187-dreamos2, installed with it;
 on Dreambox One the new options need exteplayer3 187 or newer too).

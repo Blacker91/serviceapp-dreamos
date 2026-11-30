@@ -26,8 +26,10 @@ for b in ${ARCHS:-mipsel arm aarch64}; do
     DEPS="enigma2 (>= 4.5.1r11-r0.0), enigma2 (<< 4.5.1r12), libssl1.0.2, libcrypto1.0.2, libstdc++6, python-core
 Recommends: exteplayer3"
   else
+    # exteplayer3-dreamos, or the Dreambox OS .deb of skyjet18 (package
+    # exteplayer3, 188 or newer; its Provides has no version)
     OS="DreamOS 2.5 / enigma2 4.3.3r3"
-    DEPS="enigma2 (>= 4.3.3r3-r0.0), enigma2 (<< 4.3.3r4), exteplayer3-dreamos (>= 187-dreamos2), libssl1.0.0, libcrypto1.0.0, libstdc++6, python-core"
+    DEPS="enigma2 (>= 4.3.3r3-r0.0), enigma2 (<< 4.3.3r4), exteplayer3-dreamos (>= 187-dreamos2) | exteplayer3 (>= 188), libssl1.0.0, libcrypto1.0.0, libstdc++6, python-core"
   fi
   P="$WORK/pkg-$ARCH"; PD="$P/usr/lib/enigma2/python/Plugins/SystemPlugins/ServiceApp"
   rm -rf "$P"; mkdir -p "$P/DEBIAN" "$PD" "$P/usr/share/doc/$N"
