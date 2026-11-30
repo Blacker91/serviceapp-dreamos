@@ -65,10 +65,11 @@ Manually: download the `.deb` files for your box (`_mipsel` for DM520/DM525, `_a
 dpkg -i exteplayer3-dreamos_*.deb enigma2-plugin-systemplugins-serviceapp-dreamos_*.deb
 systemctl restart enigma2
 ```
-ServiceApp also works with the Dreambox OS package of
-[skyjet18's exteplayer3](https://github.com/skyjet18/exteplayer3/releases) (188 or newer,
-`exteplayer3_*_armhf_dreamos.deb` / `_mipsel_dreamos.deb`) instead of exteplayer3-dreamos.
-With it installed, the installer installs only ServiceApp.
+ServiceApp also works with another exteplayer3 package instead of exteplayer3-dreamos
+(a package named or providing `exteplayer3`), e.g. the Dreambox OS package of
+[skyjet18](https://github.com/skyjet18/exteplayer3/releases) (`exteplayer3_*_armhf_dreamos.deb` /
+`_mipsel_dreamos.deb`) or an own build. All options need exteplayer3 187 or newer.
+With such a package installed, the installer keeps it and installs only ServiceApp.
 
 For updates via apt, add the feed line from [Updates](#updates) to `/etc/apt/sources.list.d/serviceapp-dreamos.list`.
 
