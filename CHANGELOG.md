@@ -4,6 +4,10 @@
 - The installed version is shown in the plugin: in the title of the settings
   ("ServiceApp 0.5-dreamos24 - DreamOS port by Blacker91") and in the
   description in the plugin list.
+- Update check: when the settings are opened (once per Enigma2 run), the
+  first line shows the installed version and whether a newer ServiceApp is in
+  the apt feed ("up to date" / "update available: ..."). Only a notice,
+  nothing is installed; update with apt or the installer.
 
 ## 0.5-dreamos23
 - Works with other exteplayer3 packages too: the package depends on

@@ -77,6 +77,79 @@ def get_plugin_version():
 
 PLUGIN_VERSION = get_plugin_version()
 
+# Update check (only shown in the settings, nothing is installed):
+# the Packages file of the apt feed, read with curl in the background
+# (BusyBox wget cannot do https to GitHub). Checked once per Enigma2 run.
+UPDATE_FEED = "https://raw.githubusercontent.com/Blacker91/serviceapp-dreamos/feed/Packages"
+UPDATE_PACKAGE = "enigma2-plugin-systemplugins-serviceapp-dreamos"
+UPDATE_STATE = None   # None: not checked, "checking", "failed" or the newest version
+
+
+def _deb_order(c):
+    if c == "~":
+        return -1
+    if c.isalpha():
+        return ord(c)
+    return ord(c) + 256 if c else 0
+
+
+def _deb_cmp_part(a, b):
+    import re
+    while a or b:
+        na = re.match(r"[^0-9]*", a).group(0)
+        nb = re.match(r"[^0-9]*", b).group(0)
+        for i in range(max(len(na), len(nb))):
+            ca = _deb_order(na[i] if i < len(na) else "")
+            cb = _deb_order(nb[i] if i < len(nb) else "")
+            if ca != cb:
+                return -1 if ca < cb else 1
+        a, b = a[len(na):], b[len(nb):]
+        da = re.match(r"[0-9]*", a).group(0)
+        db = re.match(r"[0-9]*", b).group(0)
+        if int(da or 0) != int(db or 0):
+            return -1 if int(da or 0) < int(db or 0) else 1
+        a, b = a[len(da):], b[len(db):]
+    return 0
+
+
+def deb_version_cmp(a, b):
+    """Debian version comparison (epoch:upstream-revision), -1/0/1"""
+    def split(v):
+        epoch, _, rest = v.rpartition(":") if ":" in v else ("0", "", v)
+        up, _, rev = rest.rpartition("-") if "-" in rest else (rest, "", "0")
+        return int(epoch or 0), up, rev
+    ea, ua, ra = split(a)
+    eb, ub, rb = split(b)
+    if ea != eb:
+        return -1 if ea < eb else 1
+    return _deb_cmp_part(ua, ub) or _deb_cmp_part(ra, rb)
+
+
+def _box_arch():
+    m = os.uname()[4]
+    if m.startswith("mips"):
+        return "mipsel"
+    if m.startswith("aarch64"):
+        return "arm64"
+    return "armhf"
+
+
+def parse_feed_version(data):
+    """Newest version of ServiceApp for this box in a Packages file"""
+    newest, arch = None, _box_arch()
+    for stanza in data.replace("\r", "").split("\n\n"):
+        fields = {}
+        for line in stanza.splitlines():
+            if ": " in line and not line.startswith(" "):
+                key, value = line.split(": ", 1)
+                fields[key] = value.strip()
+        if fields.get("Package") != UPDATE_PACKAGE or fields.get("Architecture") not in (arch, "all"):
+            continue
+        version = fields.get("Version")
+        if version and (newest is None or deb_version_cmp(version, newest) > 0):
+            newest = version
+    return newest
+
 config.plugins.serviceapp = ConfigSubsection()
 config_serviceapp = config.plugins.serviceapp
 
@@ -246,6 +319,7 @@ class ServiceAppSettings(ConfigListScreen, Screen):
         ConfigListScreen.__init__(self, [], session)
         self.setup_title = "ServiceApp %s - DreamOS port by Blacker91" % PLUGIN_VERSION if PLUGIN_VERSION \
             else "ServiceApp - DreamOS port by Blacker91"
+        self.update_closed = False
         self.onLayoutFinish.append(self.init_configlist)
         self.onClose.append(self.deinit_config)
         self["key_red"] = StaticText(_("Cancel"))
@@ -261,13 +335,50 @@ class ServiceAppSettings(ConfigListScreen, Screen):
 
     def init_configlist(self):
         self.setTitle(self.setup_title)
+        self.check_update()
         config_serviceapp.servicemp3.player.addNotifier(
                 lambda x: self.build_configlist(), initial_call=False)
         config_serviceapp.servicemp3.replace.addNotifier(
                 lambda x: self.build_configlist(), initial_call=False)
         self.build_configlist()
 
+    def check_update(self):
+        global UPDATE_STATE
+        if UPDATE_STATE is not None:
+            return
+        UPDATE_STATE = "checking"
+        self.update_console = Console()
+        self.update_console.ePopen("curl -fsSL --max-time 15 %s || curl -kfsSL --max-time 15 %s" % (UPDATE_FEED, UPDATE_FEED),
+            self.check_update_cb)
+
+    def check_update_cb(self, data, retval, extra_args):
+        global UPDATE_STATE
+        newest = None
+        try:
+            if retval == 0 and data:
+                newest = parse_feed_version(data)
+        except Exception as e:
+            print("[ServiceApp] update check: %s" % e)
+        UPDATE_STATE = newest or "failed"
+        print("[ServiceApp] update check: installed %s, newest %s" % (PLUGIN_VERSION or "?", UPDATE_STATE))
+        if not self.update_closed:
+            self.build_configlist()
+
+    def version_entry(self):
+        installed = PLUGIN_VERSION or _("unknown")
+        if UPDATE_STATE in (None, "checking"):
+            text = _("%s (checking for updates ...)") % installed
+        elif UPDATE_STATE == "failed":
+            text = _("%s (update check failed)") % installed
+        elif PLUGIN_VERSION and deb_version_cmp(UPDATE_STATE, PLUGIN_VERSION) > 0:
+            text = _("%s - update available: %s") % (installed, UPDATE_STATE)
+        else:
+            text = _("%s (up to date)") % installed
+        return getConfigListEntry(_("ServiceApp version"), ConfigSelection([text], text),
+            _("Update: apt-get update && apt-get upgrade, or run the installer again."))
+
     def deinit_config(self):
+        self.update_closed = True
         del config_serviceapp.servicemp3.player.notifiers[:]
         del config_serviceapp.servicemp3.replace.notifiers[:]
 
@@ -340,7 +451,8 @@ class ServiceAppSettings(ConfigListScreen, Screen):
         return config_list
 
     def build_configlist(self):
-        config_list = [getConfigListEntry(_("Enigma2 playback system"),
+        config_list = [self.version_entry(), getConfigListEntry("", ConfigNothing())]
+        config_list += [getConfigListEntry(_("Enigma2 playback system"),
             config_serviceapp.servicemp3.replace, _("Select the player which will be used for Enigma2 playback."))]
         if config_serviceapp.servicemp3.replace.value:
             if IMAGEDISTRO == "dreamos":
