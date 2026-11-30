@@ -1,7 +1,7 @@
 #!/bin/sh
 # ServiceApp + exteplayer3 + ffmpeg for DreamOS 2.5 (DM520/DM525/DM900/DM920)
 #   curl -fsSL https://raw.githubusercontent.com/Blacker91/serviceapp-dreamos/dreamos/installer.sh | sh
-SERVICEAPP=0.5-dreamos22
+SERVICEAPP=0.5-dreamos23
 EXTEPLAYER3=187-dreamos4
 
 command -v dpkg >/dev/null 2>&1 || { echo "This installer is for DreamOS (.deb) only."; exit 1; }
@@ -18,6 +18,15 @@ esac
 GH=https://github.com/Blacker91
 PKGS="$GH/exteplayer3-dreamos/releases/download/v$EXTEPLAYER3/exteplayer3-dreamos_${EXTEPLAYER3}_$ARCH.deb
 $GH/serviceapp-dreamos/releases/download/v$SERVICEAPP/enigma2-plugin-systemplugins-serviceapp-dreamos_${SERVICEAPP}_$ARCH.deb"
+
+# Another exteplayer3 package (skyjet18's Dreambox OS .deb, an own build) is
+# kept: then only ServiceApp is installed
+OTHER="$(dpkg-query -W -f='${Status} ${Version}' exteplayer3 2>/dev/null)"
+case "$OTHER" in
+	"install ok installed "*)
+		echo "exteplayer3 ${OTHER##* } is installed, keeping it"
+		PKGS="$(echo "$PKGS" | grep -v '/exteplayer3-dreamos/')" ;;
+esac
 
 # BusyBox wget on DreamOS cannot download from GitHub, curl is needed
 command -v curl >/dev/null 2>&1 || {
