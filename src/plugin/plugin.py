@@ -54,6 +54,29 @@ if not serviceapp_client.isGstPlayerAvailable() and serviceapp_client.isExtEplay
 GSTPLAYER_VERSION = None
 EXTEPLAYER3_VERSION = None
 
+# Version of the installed package: version.py is written by
+# dreamos/package.sh, the dpkg database is the fallback (manual copies)
+def get_plugin_version():
+    try:
+        from .version import VERSION
+        if VERSION:
+            return VERSION
+    except Exception:
+        pass
+    try:
+        pkg = None
+        with open("/var/lib/dpkg/status") as f:
+            for line in f:
+                if line.startswith("Package: "):
+                    pkg = line[9:].strip()
+                elif pkg == "enigma2-plugin-systemplugins-serviceapp-dreamos" and line.startswith("Version: "):
+                    return line[9:].strip()
+    except Exception:
+        pass
+    return ""
+
+PLUGIN_VERSION = get_plugin_version()
+
 config.plugins.serviceapp = ConfigSubsection()
 config_serviceapp = config.plugins.serviceapp
 
@@ -221,7 +244,8 @@ class ServiceAppSettings(ConfigListScreen, Screen):
         Screen.__init__(self, session)
         self.skinName = ["ServiceAppSettings", "Setup"]
         ConfigListScreen.__init__(self, [], session)
-        self.setup_title = "ServiceApp - DreamOS port by Blacker91"
+        self.setup_title = "ServiceApp %s - DreamOS port by Blacker91" % PLUGIN_VERSION if PLUGIN_VERSION \
+            else "ServiceApp - DreamOS port by Blacker91"
         self.onLayoutFinish.append(self.init_configlist)
         self.onClose.append(self.deinit_config)
         self["key_red"] = StaticText(_("Cancel"))
@@ -864,9 +888,9 @@ def sessionstart(reason, **kwargs):
 def Plugins(**kwargs):
     return [
             PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=sessionstart),
-            PluginDescriptor(name=_("ServiceApp"), description=_("setup player framework"),
+            PluginDescriptor(name=_("ServiceApp"), description=_("setup player framework") + (" (%s)" % PLUGIN_VERSION if PLUGIN_VERSION else ""),
                 where=PluginDescriptor.WHERE_PLUGINMENU, icon="plugin.png", needsRestart=False, fnc=main),
-            PluginDescriptor(name=_("ServiceApp"), description=_("setup player framework"),
+            PluginDescriptor(name=_("ServiceApp"), description=_("setup player framework") + (" (%s)" % PLUGIN_VERSION if PLUGIN_VERSION else ""),
                 where=PluginDescriptor.WHERE_MENU, needsRestart=False, fnc=menu),
             PluginDescriptor(name=_("ServiceApp"), description=_("Play with ServiceExtEplayer3"),
                 where=PluginDescriptor.WHERE_MOVIELIST, needsRestart=False, fnc=play_exteplayer3),

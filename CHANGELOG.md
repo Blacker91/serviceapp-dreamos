@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5-dreamos24 (not released yet)
+- The installed version is shown in the plugin: in the title of the settings
+  ("ServiceApp 0.5-dreamos24 - DreamOS port by Blacker91") and in the
+  description in the plugin list.
+
 ## 0.5-dreamos23
 - Works with other exteplayer3 packages too: the package depends on
   exteplayer3-dreamos (>= 187-dreamos2) or any package named or providing

@@ -35,6 +35,8 @@ Recommends: exteplayer3"
   rm -rf "$P"; mkdir -p "$P/DEBIAN" "$PD" "$P/usr/share/doc/$N"
   install -m 755 "$so" "$PD/serviceapp.so"
   cp "$ROOT"/src/plugin/{__init__.py,plugin.py,serviceapp_client.py,plugin.png,keymap_plexdream.xml} "$PD/"
+  # shown in the plugin (title of the settings, description in the plugin list)
+  printf 'VERSION = "%s"\n' "$VER" > "$PD/version.py"
   cp "$ROOT/CHANGELOG.md" "$P/usr/share/doc/$N/changelog"
   cp "$ROOT/COPYING" "$P/usr/share/doc/$N/copyright"
   cat > "$P/DEBIAN/control" <<EOF
