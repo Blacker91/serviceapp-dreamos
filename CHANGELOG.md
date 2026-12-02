@@ -2,7 +2,7 @@
 
 ## 0.5-dreamos24 (not released yet)
 - Fix: crash (KeyError: 'config') when the settings were opened again and
-  "Enigma2 playback system" or the servicemp3 replace option was changed.
+  "Enigma2 playback system" (original/serviceapp) or the player for it was changed.
   On DreamOS the notifiers of a closed settings screen were not removed
   ("notifiers" there is a copy), now removeNotifier() is used.
 - The installed version is shown in the plugin: in the title of the settings
