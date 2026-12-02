@@ -1,0 +1,15 @@
+Origin: Blacker91
+Label: serviceapp-dreamos
+Suite: dreamos
+Date: Wed, 02 Dec 2026 15:34:06 UTC
+Architectures: mipsel armhf arm64
+Description: ServiceApp and exteplayer3 for DreamOS
+MD5Sum:
+ f563761003ad66b36c8d94afcff1a511 4452 Packages
+ 682cdb99d2f779d2f96fced2592b36d2 1306 Packages.gz
+SHA1:
+ 9718690c10c9e0bcf230c4a0119a821c6f72806c 4452 Packages
+ 20dd583aeec86e75a16696430c693f12dde5888a 1306 Packages.gz
+SHA256:
+ 396e7d47787d6a379340925aaf710c81ad387a379c3180243fa752bfbe06b383 4452 Packages
+ 95be2de45e94986296a3b372b4fac06b3f56f477cded7449eab7b606969db5a0 1306 Packages.gz

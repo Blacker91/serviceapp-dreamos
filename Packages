@@ -1,0 +1,100 @@
+Package: enigma2-plugin-systemplugins-serviceapp-dreamos
+Version: 0.5-dreamos24
+Architecture: arm64
+Maintainer: Blacker91
+Installed-Size: 664
+Depends: enigma2 (>= 4.5.1r11-r0.0), enigma2 (<< 4.5.1r12), libssl1.0.2, libcrypto1.0.2, libstdc++6, python-core
+Recommends: exteplayer3
+Filename: enigma2-plugin-systemplugins-serviceapp-dreamos_0.5-dreamos24_arm64.deb
+Size: 226958
+MD5sum: fc444de3eac26050b1b259c8307d1863
+SHA1: a9f18a1a2d9f3f5166d60204a32ed2accf7d104c
+SHA256: ee5161fe16b0cc82911d4c88a3e4267c9ad8fb35b49fd8d3f9d762b0adca0d3d
+Section: extra
+Priority: optional
+Homepage: https://github.com/Blacker91/serviceapp-dreamos
+Description: ServiceApp for DreamOS 2.6 (Dreambox One/Two)
+ ServiceApp (service type 5002, exteplayer3) for DreamOS 2.6 / enigma2 4.5.1r11.
+ Pause/seek in the InfoBar, EPG for 5002 services, subtitles, optional
+ replacement of servicemp3 (4097) for streams and files.
+
+Package: enigma2-plugin-systemplugins-serviceapp-dreamos
+Version: 0.5-dreamos24
+Architecture: mipsel
+Maintainer: Blacker91
+Installed-Size: 696
+Depends: enigma2 (>= 4.3.3r3-r0.0), enigma2 (<< 4.3.3r4), exteplayer3-dreamos (>= 187-dreamos2) | exteplayer3, libssl1.0.0, libcrypto1.0.0, libstdc++6, python-core
+Filename: enigma2-plugin-systemplugins-serviceapp-dreamos_0.5-dreamos24_mipsel.deb
+Size: 232918
+MD5sum: 8ad5811d7e83773e0a1a552dc69230f4
+SHA1: cec1ec8fa03a6942989c6d03b0de6a565e785c1d
+SHA256: 2ea3b1fdc8878bc55cdae5b9af4b8be2522b5cda5162e901296dafea0c30a8ab
+Section: extra
+Priority: optional
+Homepage: https://github.com/Blacker91/serviceapp-dreamos
+Description: ServiceApp for DreamOS 2.5 (DM520/DM525)
+ ServiceApp (service type 5002, exteplayer3) for DreamOS 2.5 / enigma2 4.3.3r3.
+ Pause/seek in the InfoBar, EPG for 5002 services, subtitles, optional
+ replacement of servicemp3 (4097) for streams and files.
+
+Package: enigma2-plugin-systemplugins-serviceapp-dreamos
+Version: 0.5-dreamos24
+Architecture: armhf
+Maintainer: Blacker91
+Installed-Size: 508
+Depends: enigma2 (>= 4.3.3r3-r0.0), enigma2 (<< 4.3.3r4), exteplayer3-dreamos (>= 187-dreamos2) | exteplayer3, libssl1.0.0, libcrypto1.0.0, libstdc++6, python-core
+Filename: enigma2-plugin-systemplugins-serviceapp-dreamos_0.5-dreamos24_armhf.deb
+Size: 205906
+MD5sum: 3f297ea216c8a52755935f18518e893e
+SHA1: 5f054483d2290c66122cb53ea05e7cc8e67345ed
+SHA256: 429c56d7275fbe68e41eb17b487b271b050aff02f2e44f49e6c3563419382fe2
+Section: extra
+Priority: optional
+Homepage: https://github.com/Blacker91/serviceapp-dreamos
+Description: ServiceApp for DreamOS 2.5 (DM900/DM920)
+ ServiceApp (service type 5002, exteplayer3) for DreamOS 2.5 / enigma2 4.3.3r3.
+ Pause/seek in the InfoBar, EPG for 5002 services, subtitles, optional
+ replacement of servicemp3 (4097) for streams and files.
+
+Package: exteplayer3-dreamos
+Version: 187-dreamos5
+Architecture: armhf
+Maintainer: Blacker91
+Installed-Size: 17884
+Conflicts: ffmpeg-exteplayer3-dreamos
+Replaces: ffmpeg-exteplayer3-dreamos
+Provides: exteplayer3, ffmpeg-exteplayer3-dreamos
+Filename: exteplayer3-dreamos_187-dreamos5_armhf.deb
+Size: 9199678
+MD5sum: 2a655cf2c6ddd8c779399cc8a4838ce3
+SHA1: 85a22430ad366bef7ef10f345152d29c51f3db58
+SHA256: c390127068c496e41a891c3ccc3072f09454bcfbdeef525592d2b716e9bce843
+Section: multimedia
+Priority: optional
+Homepage: https://github.com/Blacker91/exteplayer3-dreamos
+Description: Static exteplayer3 and ffmpeg for DreamOS Dreamboxes
+ exteplayer3 (skyjet18) with FFmpeg 6.1, OpenSSL 3 and libxml2, statically
+ linked: HLS, DASH, CENC DRM keys, separate audio. ffmpeg is installed in
+ /usr/lib/exteplayer3_deps for ArchivCZSK, the system ffmpeg is not touched.
+
+Package: exteplayer3-dreamos
+Version: 187-dreamos5
+Architecture: mipsel
+Maintainer: Blacker91
+Installed-Size: 22900
+Conflicts: ffmpeg-exteplayer3-dreamos
+Replaces: ffmpeg-exteplayer3-dreamos
+Provides: exteplayer3, ffmpeg-exteplayer3-dreamos
+Filename: exteplayer3-dreamos_187-dreamos5_mipsel.deb
+Size: 9837392
+MD5sum: 44bfe614ba5b92d69f00810ea68630f0
+SHA1: 9312f24764f1012f23cf72349266b5b91ca0824f
+SHA256: 41059a3b8b4d3dc61c7f463c1fca8c4526bc7cc9033a56774e1e79d0290fdd53
+Section: multimedia
+Priority: optional
+Homepage: https://github.com/Blacker91/exteplayer3-dreamos
+Description: Static exteplayer3 and ffmpeg for DreamOS Dreamboxes
+ exteplayer3 (skyjet18) with FFmpeg 6.1, OpenSSL 3 and libxml2, statically
+ linked: HLS, DASH, CENC DRM keys, separate audio. ffmpeg is installed in
+ /usr/lib/exteplayer3_deps for ArchivCZSK, the system ffmpeg is not touched.
+
