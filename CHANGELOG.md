@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5-dreamos24 (not released yet)
+## 0.5-dreamos24
 - Fix: crash (KeyError: 'config') when the settings were opened again and
   "Enigma2 playback system" (original/serviceapp) or the player for it was changed.
   On DreamOS the notifiers of a closed settings screen were not removed
