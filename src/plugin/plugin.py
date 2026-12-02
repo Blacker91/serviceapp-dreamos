@@ -336,10 +336,10 @@ class ServiceAppSettings(ConfigListScreen, Screen):
     def init_configlist(self):
         self.setTitle(self.setup_title)
         self.check_update()
-        config_serviceapp.servicemp3.player.addNotifier(
-                lambda x: self.build_configlist(), initial_call=False)
-        config_serviceapp.servicemp3.replace.addNotifier(
-                lambda x: self.build_configlist(), initial_call=False)
+        # one function, kept, so that deinit_config() can remove exactly it
+        self.config_notifier = lambda x: self.build_configlist()
+        config_serviceapp.servicemp3.player.addNotifier(self.config_notifier, initial_call=False)
+        config_serviceapp.servicemp3.replace.addNotifier(self.config_notifier, initial_call=False)
         self.build_configlist()
 
     def check_update(self):
@@ -379,8 +379,18 @@ class ServiceAppSettings(ConfigListScreen, Screen):
 
     def deinit_config(self):
         self.update_closed = True
-        del config_serviceapp.servicemp3.player.notifiers[:]
-        del config_serviceapp.servicemp3.replace.notifiers[:]
+        # On DreamOS "notifiers" is a property returning a new list, so
+        # "del ...notifiers[:]" removed nothing: the notifier of a closed
+        # settings screen stayed and the next change of the option called
+        # build_configlist() of that screen -> KeyError: 'config' (crash).
+        notifier = getattr(self, "config_notifier", None)
+        if notifier is not None:
+            for element in (config_serviceapp.servicemp3.player, config_serviceapp.servicemp3.replace):
+                try:
+                    element.removeNotifier(notifier)
+                except Exception as e:
+                    print("[ServiceApp] removeNotifier: %s" % e)
+            self.config_notifier = None
 
     def gstplayer_options(self, gstplayer_options_cfg):
         config_list = []
@@ -451,6 +461,8 @@ class ServiceAppSettings(ConfigListScreen, Screen):
         return config_list
 
     def build_configlist(self):
+        if self.update_closed or "config" not in self:
+            return
         config_list = [self.version_entry(), getConfigListEntry("", ConfigNothing())]
         config_list += [getConfigListEntry(_("Enigma2 playback system"),
             config_serviceapp.servicemp3.replace, _("Select the player which will be used for Enigma2 playback."))]
